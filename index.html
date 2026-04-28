@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dubai Property Price Guess</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-panel" aria-labelledby="game-title">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Dubai real estate</p>
+            <h1 id="game-title">Guess the price per sq ft</h1>
+          </div>
+          <div class="score-pill" aria-live="polite">
+            <span id="roundText">1 / 5</span>
+            <strong id="scoreText">0 pts</strong>
+          </div>
+        </div>
+
+        <div class="property-stage">
+          <div class="property-art" id="propertyArt" aria-hidden="true"></div>
+          <div class="property-copy">
+            <p class="area-label" id="areaLabel"></p>
+            <h2 id="propertyName"></h2>
+            <p id="propertyDescription"></p>
+            <div class="clues" id="clues"></div>
+          </div>
+        </div>
+
+        <div class="guess-zone">
+          <label for="guessInput">Your guess in rupees per sq ft</label>
+          <div class="guess-row">
+            <div class="input-wrap">
+              <span>₹</span>
+              <input
+                id="guessInput"
+                type="number"
+                min="1000"
+                max="300000"
+                step="500"
+                inputmode="numeric"
+                autocomplete="off"
+              />
+            </div>
+            <button id="submitGuess" type="button">Next</button>
+          </div>
+          <div class="range-helper">
+            <span>₹10k</span>
+            <input id="guessSlider" type="range" min="10000" max="250000" step="500" />
+            <span>₹250k</span>
+          </div>
+        </div>
+
+        <div class="result-card hidden" id="resultCard" aria-live="polite">
+          <div>
+            <p class="result-kicker" id="resultKicker"></p>
+            <h3 id="actualPrice"></h3>
+            <p id="resultDetail"></p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="progress-panel" aria-label="Game progress">
+        <h2>Property streak</h2>
+        <ol id="roundList"></ol>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
